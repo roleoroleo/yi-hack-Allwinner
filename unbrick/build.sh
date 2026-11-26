@@ -70,7 +70,8 @@ for DIR in * ; do
                 else
                     PAD="0x00b80000"
                 fi
-                ./create.jffs2 $PAD $DIR/home $DIR/mtdblock3_hacked.bin
+                ERASE=$(( $(grep '"home"' $DIR/mtd.txt | awk '{print "0x"$3}') ))
+                ./create.jffs2 $PAD $DIR/home $DIR/mtdblock3_hacked.bin $ERASE
                 rm -rf $DIR/home
             else
                 cp $DIR/mtdblock3.bin $DIR/mtdblock3_hacked.bin
